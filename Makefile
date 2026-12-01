@@ -1,7 +1,7 @@
 # Ndërtim i shpejtë me g++ pa CMake:  make  |  make test  |  make clean
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
-LIB_SRC  := src/Task.cpp src/TaskManager.cpp src/Storage.cpp src/Filters.cpp src/Statistics.cpp
+LIB_SRC  := src/Task.cpp src/TaskManager.cpp src/Storage.cpp src/Filters.cpp src/Statistics.cpp src/Menu.cpp
 
 all: build/studyflow
 

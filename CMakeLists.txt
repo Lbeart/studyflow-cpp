@@ -18,6 +18,7 @@ add_library(studyflow_core
   src/Storage.cpp
   src/Filters.cpp
   src/Statistics.cpp
+  src/Menu.cpp
 )
 target_include_directories(studyflow_core PUBLIC include)
 
