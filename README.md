@@ -68,6 +68,7 @@ ctest --test-dir build --output-on-failure
 make          # ndërton build/studyflow
 make test     # ndërton dhe ekzekuton testet
 ```
+> Në Windows me MSYS2/MinGW përdor `mingw32-make` në vend të `make`.
 
 **Vetëm me g++:**
 ```bash
