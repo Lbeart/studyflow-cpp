@@ -1,0 +1,17 @@
+# Build
+build/
+cmake-build-*/
+out/
+*.exe
+*.o
+*.obj
+
+# IDE
+.vscode/
+.idea/
+.vs/
+*.user
+
+# Të dhënat lokale të aplikacionit
+data/*.csv
+!data/sample_tasks.csv
