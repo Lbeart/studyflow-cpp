@@ -1,13 +1,26 @@
 #include <iostream>
 
+#include "Menu.h"
+#include "Storage.h"
 #include "TaskManager.h"
 
-// Pikë hyrëse e përkohshme – menyja e plotë shtohet në feature/menu-ui.
-int main() {
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+int main(int argc, char* argv[]) {
+#ifdef _WIN32
+    // Që shkronjat ë dhe ç të shfaqen saktë në konsolën e Windows.
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
+    const std::string dataFile = argc > 1 ? argv[1] : "data/tasks.csv";
+
     TaskManager manager;
-    manager.addTask("Projekti 4 – GitHub", "Veglat Bazë Softuerike", "2026-12-22", Priority::High);
-    for (const Task& t : manager.getAll()) {
-        std::cout << t.getId() << ". " << t.getTitle() << " (" << t.getDeadline() << ")\n";
-    }
+    manager.setTasks(storage::loadTasks(dataFile));
+
+    Menu menu(manager, dataFile, std::cin, std::cout);
+    menu.run();
     return 0;
 }
